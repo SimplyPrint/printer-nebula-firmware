@@ -21,7 +21,9 @@ the following modifications:
 
 1. Download the latest `NEBULA_ota_img_V6.*.img` file from
    the ![latest release](https://github.com/SimplyPrint/printer-nebula-firmware/releases/latest)
-2. Transfer it to the USB stick that came with the Nebula
+2. Transfer it to the USB stick that came with the Nebula. **Do not rename the file** - it must be named exactly
+   `NEBULA_ota_img_V6.<version>.img` (e.g. `NEBULA_ota_img_V6.1.1.0.30.img`), otherwise the Nebula fails with
+   *Installation failed*
 3. Insert it into the Nebula and press the ***Upgrade*** button, once the firmware upgrade pop-up appears, and wait for
    the installation to finish
 

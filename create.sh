@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-SP_VERSION="0.1.2"
-
 CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd -P)"
 
 commands="7z unsquashfs mksquashfs mkpasswd"
@@ -162,5 +160,8 @@ sed -i "s/img_size=$orig_rootfs_size/img_size=$rootfs_size/g" "/tmp/${version}-s
 
 pushd "/tmp/${version}-simplyprint/" > /dev/null || exit $?
 7z a "${image_name}.7z" -p"$FIRMWARE_PASSWORD" "$directory"
-mv "${image_name}.7z" "${CURRENT_DIR}/SP_v${SP_VERSION}_${image_name}"
+# The file name must stay exactly "${directory}.img": the Nebula's /etc/ota_bin/local_ota_update.sh
+# looks for the unpacked files in a directory named after the .img file (minus ".img"), so any
+# prefix/suffix or rename makes the upgrade fail with "Installation failed".
+mv "${image_name}.7z" "${CURRENT_DIR}/${image_name}"
 popd > /dev/null || exit $?

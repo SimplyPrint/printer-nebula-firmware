@@ -64,7 +64,8 @@ jobs:
           # Create release
           SP_VERSION="${{ steps.sp_version.outputs.version }}"
           CREALITY_VERSION="${{ steps.check_version.outputs.version }}"
-          FIRMWARE_FILE="SP_v${SP_VERSION}_NEBULA_ota_img_V6.${CREALITY_VERSION}.img"
+          # Asset name must not be changed - the Nebula derives the unpack directory from it
+          FIRMWARE_FILE="NEBULA_ota_img_V6.${CREALITY_VERSION}.img"
           TAG="SP_v${SP_VERSION}_V${CREALITY_VERSION}"
           gh release create "$TAG" \
             --title "SP v${SP_VERSION} - Firmware V${CREALITY_VERSION}" \
